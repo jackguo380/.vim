@@ -1,0 +1,40 @@
+Diagnostics:
+  ClangTidy:
+    Add: [
+      modernize*,
+      bugprone*,
+      cppcoreguidelines*,
+      performance*,
+      readability*
+    ]
+    Remove: [
+      bugprone-narrowing-conversions,
+      cppcoreguidelines-non-private-member-variables-in-classes,
+      cppcoreguidelines-avoid-const-or-ref-data-members,
+      cppcoreguidelines-narrowing-conversions,
+      cppcoreguidelines-avoid-magic-numbers,
+      cppcoreguidelines-pro-bounds-array-to-pointer-decay,
+      cppcoreguidelines-pro-bounds-constant-array-index,
+      modernize-use-trailing-return-type,
+      performance-move-const-arg,
+      readability-implicit-bool-conversion,
+      readability-identifier-length,
+      readability-function-cognitive-complexity,
+      readability-magic-numbers,
+      readability-else-after-return
+    ]
+
+
+InlayHints:
+  Enabled: Yes
+  BlockEnd: Yes
+  Designators: No
+  ParameterNames: No
+  DeducedTypes: Yes
+  TypeNameLimit: 24
+
+Hover:
+  ShowAKA: Yes
+
+SemanticTokens:
+  DisabledKinds: [Bracket, Variable, LocalVariable, Field]
