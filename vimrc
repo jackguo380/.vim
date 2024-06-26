@@ -57,9 +57,6 @@ if has("patch-9.1.463")
     set completeopt+=fuzzy,fuzzycollect
 endif
 
-" Balloon
-set balloonevalterm
-
 " Enable histogram diff
 if has('nvim-0.3.2') || has("patch-8.1.0360")
     set diffopt=filler,internal,algorithm:histogram,indent-heuristic

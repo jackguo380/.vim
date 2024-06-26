@@ -75,7 +75,7 @@ if executable('clangd')
         filetype: ['c', 'cpp'],
         path: 'clangd',
         rootSearch: ['compile_commands.json'],
-        args: []
+        args: ['--background-index']
     }]
 endif
 
