@@ -17,13 +17,13 @@ INSTALL_PREFIX=/usr/local/guoj-vim
 
 # -- Compilation --
 # Do some optimization for fun and maybe get a bit of extra speed
-export CFLAGS="-Ofast -march=native"
+export CFLAGS="-Ofast -march=native -flto"
 
 CONFIG_OPTS=(
     --enable-pythoninterp=no
     --enable-python3interp=yes 
     --enable-perlinterp=yes  
-    #--enable-luainterp=yes 
+    --enable-luainterp=yes
     #--enable-rubyinterp=yes
     #--with-lua-prefix=/usr/local
     --enable-cscope 
