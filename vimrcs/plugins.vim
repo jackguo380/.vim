@@ -35,7 +35,7 @@ if has("vim9script")
 endif
 
 " Completion
-if has("vim9script")
+if has("vim9script") && !g:has_autocomplete
     Plug 'girishji/vimcomplete'
 endif
 
@@ -103,6 +103,9 @@ Plug 'richq/vim-cmake-completion'
 
 " Autorun shellcheck
 Plug 'itspriddle/vim-shellcheck'
+
+" Vim MCP Server
+Plug '~/workplace/VimMcp/src/VimMcpServer'
 
 call plug#end()
 

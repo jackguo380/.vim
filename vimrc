@@ -7,7 +7,10 @@ else
     let g:my_vim_directory = $HOME."/.vim"
 endif
 
+let g:has_autocomplete = has("patch-9.1.1590")
+
 runtime vimrcs/start.vim
+runtime vimrcs/session.vim
 runtime vimrcs/plugins.vim
 
 filetype plugin indent on
@@ -15,7 +18,9 @@ syntax on
 let mapleader = ","
 
 if has("vim9script")
-    runtime vimrcs/vimcomplete.vim
+    if !g:has_autocomplete
+        runtime vimrcs/vimcomplete.vim
+    endif
     runtime vimrcs/language_servers.vim
 endif
 runtime vimrcs/airline.vim
@@ -25,11 +30,8 @@ runtime vimrcs/nerdtree.vim
 runtime vimrcs/asyncrun.vim
 runtime vimrcs/markdownpreview.vim
 runtime vimrcs/fugitive.vim
+runtime vimrcs/largefiles.vim
 
-" TODO: remove commented out settings after testing sensible.vim
-"set autoindent
-" Backspace fix
-"set backspace=indent,eol,start
 " Search case sensitivity
 set smartcase
 " Highlight search items
@@ -51,10 +53,17 @@ set expandtab
 set smarttab
 
 " Completion
-set complete=.,w,b,u,k
-set completeopt=menu,preview,menuone,noselect
+set complete=o,.,w,b,u,k
+set completeopt=menu,preview,menuone,noselect,popup
 if has("patch-9.1.463")
-    set completeopt+=fuzzy,fuzzycollect
+    set completeopt+=fuzzy
+endif
+if has("patch-9.1.1267")
+    set completefuzzycollect+=keyword,files
+endif
+if g:has_autocomplete
+    set autocomplete
+    set autocompletedelay=250
 endif
 
 " Enable histogram diff
@@ -70,8 +79,11 @@ if !has("nvim")
     set directory^=~/.vimswap//
 endif
 
+" Session
+set ssop-=options,folds
+
 set mouse=
-set cino+=(0
+set cino+=(0,L0
 
 let c_space_errors=1
 

@@ -43,6 +43,7 @@ endfunction
 command! -nargs=1 FzfOpenFile call s:fzf_open_file(<f-args>)
 
 let g:fzf_custom_opts = {
+            \ 'options': ['--keep-right'],
             \ 'sink': 'FzfOpenFile',
             \ 'source': s:fzf_user_command,
             \ }
