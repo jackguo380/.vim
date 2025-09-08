@@ -31,6 +31,7 @@ runtime vimrcs/asyncrun.vim
 runtime vimrcs/markdownpreview.vim
 runtime vimrcs/fugitive.vim
 runtime vimrcs/largefiles.vim
+runtime vimrcs/pencil.vim
 
 " Search case sensitivity
 set smartcase

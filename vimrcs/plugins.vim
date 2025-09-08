@@ -107,6 +107,11 @@ Plug 'itspriddle/vim-shellcheck'
 " Vim MCP Server
 Plug '~/workplace/VimMcp/src/VimMcpServer'
 
+" Writing
+Plug '~/.vim/bundle/vim-pencil', {
+	    \ 'for': ['markdown', 'text']
+	    \ }
+
 call plug#end()
 
 " Enable termdebug
